@@ -1,0 +1,30 @@
+// Crear Silver y poblar con Datos limpios
+CREATE OR REPLACE TABLE S_ORDERS_CLEAN AS
+SELECT
+  ID_ORDER,
+  TRY_TO_DATE(DTE_ORDER, 'YYYY-MM-DD') AS DTE_ORDER,
+  ID_CUSTOMER,
+  ID_PART,
+  TRY_TO_NUMBER(QTY_ORDERED) AS QTY_ORDERED,
+  TRY_TO_NUMBER(AMT_TOTAL) AS AMT_TOTAL
+FROM B_ORDERS_RAW
+WHERE 
+  TRY_TO_DATE(DTE_ORDER, 'YYYY-MM-DD') IS NOT NULL
+  AND ID_CUSTOMER IS NOT NULL
+  AND ID_PART IS NOT NULL
+  AND TRY_TO_NUMBER(QTY_ORDERED) IS NOT NULL
+  AND TRY_TO_NUMBER(AMT_TOTAL)IS NOT NULL;
+
+  // explorar datos
+  SELECT * FROM S_ORDERS_CLEAN;
+
+  // contar registros eliminados
+  SELECT 1000 - 743 FROM DUAL
+
+  //ver tipos de errores en bronce -> silver
+  SELECT
+  COUNT(ID_ORDER)
+  FROM B_ORDERS_RAW
+  WHERE TRY_TO_NUMBER(AMT_TOTAL) IS NULL;
+
+  // nota: dejo solo la ultima, he hecho el check para todas las columnas
